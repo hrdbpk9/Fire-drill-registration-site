@@ -66,7 +66,7 @@ h1.title{font-size:clamp(22px,3vw,30px);font-weight:800;margin:0 0 4px;letter-sp
 .kpi.accent .meter{height:6px;background:rgba(255,255,255,.18);border-radius:100px;margin-top:10px;overflow:hidden}
 .kpi.accent .meter i{display:block;height:100%;background:var(--teal-400);border-radius:100px;transition:width .8s}
 @media (max-width:640px){.kpi{padding:14px 16px}.kpi .v{font-size:25px}}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.grid2{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:22px}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}}
 .bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--mint-50);align-items:center}
 .bar-row:last-child{border-bottom:none}
@@ -135,10 +135,6 @@ th.n{font-family:'Sarabun',sans-serif}
     <div class="panel">
       <div class="panel-header"><h2>ผู้เข้าร่วมแยกตามสายงาน</h2><span class="ph-sub">เรียงตาม % เข้าร่วม</span></div>
       <div class="panel-body" id="lineBox"><div class="empty"><div class="spinner" style="margin:0 auto 10px"></div>กำลังโหลดข้อมูล...</div></div>
-    </div>
-    <div class="panel">
-      <div class="panel-header"><h2>🏆 Top 10 แผนก/หน่วยงาน</h2><span class="ph-sub">เรียงตาม % เข้าร่วม</span></div>
-      <div class="panel-body" id="topBox"><div class="empty"><div class="spinner" style="margin:0 auto 10px"></div>กำลังโหลดข้อมูล...</div></div>
     </div>
   </div>
 
@@ -253,7 +249,6 @@ function process(rows){
   $('kRemain').textContent = Math.max(0, TOTAL - reg).toLocaleString();
 
   renderBars('lineBox', Object.keys(LINE_TOTAL).map(n => ({name:n, total:LINE_TOTAL[n], reg:lineCnt[n]||0})), false);
-  renderBars('topBox', deptRows.filter(r => r.reg > 0), true);
   renderTable();
 }
 
@@ -286,7 +281,7 @@ function renderTable(){
 
 function showError(msg){
   const h = `<div class="empty err">${msg || 'ไม่สามารถโหลดข้อมูลได้ กรุณาตรวจสอบอินเทอร์เน็ต และตั้งค่าแชร์ Google Sheet เป็น "Anyone with the link: Viewer"'}</div>`;
-  $('lineBox').innerHTML = h; $('topBox').innerHTML = h; $('tbody').innerHTML = `<tr><td colspan="5">${h}</td></tr>`;
+  $('lineBox').innerHTML = h; $('tbody').innerHTML = `<tr><td colspan="5">${h}</td></tr>`;
 }
 
 // ---- Excel export: รายชื่อทั้งหมด / ลงทะเบียนแล้ว / ยังไม่ลงทะเบียน / สรุปรายแผนก ----
