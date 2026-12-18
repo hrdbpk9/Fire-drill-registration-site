@@ -111,7 +111,7 @@ footer strong{color:var(--teal-700)}
     <div class="info"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
       <div><div class="lb" data-i18n="lDate">วันที่</div><div class="vl" data-i18n="vDate">วันศุกร์ที่ 18 ธันวาคม 2569</div></div></div>
     <div class="info"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-      <div><div class="lb" data-i18n="lTime">เวลา</div><div class="vl" data-i18n="vTime">16.30 – 18.00 น.</div></div></div>
+      <div><div class="lb" data-i18n="lTime">เวลา</div><div class="vl" data-i18n="vTime">15.00 – 16.00 น.</div></div></div>
     <div class="info"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
       <div><div class="lb" data-i18n="lPlace">สถานที่</div><div class="vl" data-i18n="vPlace">ลานกัลปพฤกษ์ (ลาน 4 บริเวณหน้าโกดัง)</div></div></div>
   </div>
@@ -167,22 +167,22 @@ let current = null; // {id, info}
 // ---------- ภาษา / Language ----------
 const I18N = {
  th:{tag:'🚒 ซ้อมอพยพหนีไฟ ปี 2569',h1:'ลงทะเบียนเข้าร่วมซ้อมอพยพหนีไฟ',instr:'วิทยากรจากสถานีดับเพลิงและกู้ภัยดาวคะนอง',
-  lDate:'วันที่',vDate:'วันศุกร์ที่ 18 ธันวาคม 2569',lTime:'เวลา',vTime:'16.30 – 18.00 น.',lPlace:'สถานที่',vPlace:'ลานกัลปพฤกษ์ (ลาน 4 บริเวณหน้าโกดัง)',
+  lDate:'วันที่',vDate:'วันศุกร์ที่ 18 ธันวาคม 2569',lTime:'เวลา',vTime:'15.00 – 16.00 น.',lPlace:'สถานที่',vPlace:'ลานกัลปพฤกษ์ (ลาน 4 บริเวณหน้าโกดัง)',
   pTitle:'ยืนยันการเข้าร่วม',pSub:'กรอกรหัสพนักงาน ระบบจะแสดงข้อมูลให้อัตโนมัติ',lblId:'รหัสพนักงาน (ตัวเลขหรือตัวอักษรภาษาอังกฤษ)',
   ph:'เช่น 96907199 หรือ P991852',fName:'ชื่อ - สกุล',fPos:'ตำแหน่ง',fDept:'แผนก / หน่วยงาน',btn:'ยืนยันเข้าร่วมซ้อมอพยพหนีไฟ ปี 2569',
   saving:'กำลังบันทึก...',sucTitle:'ลงทะเบียนสำเร็จ',again:'ลงทะเบียนให้พนักงานท่านอื่น',note:'ลงทะเบียนได้ 1 ครั้งต่อ 1 รหัสพนักงาน',dash:'📊 ดู Dashboard',
   hintType:'พิมพ์รหัสพนักงานของคุณ',hintOk:'✓ พบข้อมูลพนักงาน',hintNo:'ไม่พบรหัสพนักงานนี้ กรุณาตรวจสอบอีกครั้ง',
   eDup:'รหัสพนักงานนี้ลงทะเบียนเข้าร่วมแล้ว ไม่ต้องลงทะเบียนซ้ำ',eApi:'ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html',eSave:'ไม่สามารถบันทึกได้ กรุณาลองใหม่',eNet:'เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',
-  recap:'<b>กิจกรรม:</b> ซ้อมอพยพหนีไฟ ปี 2569<br><b>วันที่:</b> วันศุกร์ที่ 18 ธันวาคม 2569<br><b>เวลา:</b> 16.30 – 18.00 น.<br><b>สถานที่:</b> ลานกัลปพฤกษ์ (ลาน 4 บริเวณหน้าโกดัง)',
+  recap:'<b>กิจกรรม:</b> ซ้อมอพยพหนีไฟ ปี 2569<br><b>วันที่:</b> วันศุกร์ที่ 18 ธันวาคม 2569<br><b>เวลา:</b> 15.00 – 16.00 น.<br><b>สถานที่:</b> ลานกัลปพฤกษ์ (ลาน 4 บริเวณหน้าโกดัง)',
   foot:'จัดทำโดย <strong>แผนกพัฒนาบุคลากร (HRD)</strong> โรงพยาบาลบางปะกอก 9 อินเตอร์เนชั่นแนล',title:'ลงทะเบียนซ้อมอพยพหนีไฟ 2569 | BPK9 International Hospital'},
  en:{tag:'🚒 Fire Evacuation Drill 2026',h1:'Fire Evacuation Drill Registration',instr:'Instructors from Dao Khanong Fire and Rescue Station',
-  lDate:'Date',vDate:'Friday, December 18, 2026',lTime:'Time',vTime:'4:30 PM – 6:00 PM',lPlace:'Location',vPlace:'Kanlapaphruek Plaza (Plaza 4, in front of the warehouse)',
+  lDate:'Date',vDate:'Friday, December 18, 2026',lTime:'Time',vTime:'3:00 PM – 4:00 PM',lPlace:'Location',vPlace:'Kanlapaphruek Plaza (Plaza 4, in front of the warehouse)',
   pTitle:'Confirm Attendance',pSub:'Enter your employee ID — your details will appear automatically',lblId:'Employee ID (numbers or English letters)',
   ph:'e.g. 96907199 or P991852',fName:'Full name',fPos:'Position',fDept:'Department / Unit',btn:'Confirm attendance — Fire Evacuation Drill 2026',
   saving:'Saving...',sucTitle:'Registration successful',again:'Register another employee',note:'One registration per employee ID',dash:'📊 View Dashboard',
   hintType:'Type your employee ID',hintOk:'✓ Employee found',hintNo:'Employee ID not found. Please check and try again.',
   eDup:'This employee ID is already registered. No need to register again.',eApi:'API_URL has not been set in index.html',eSave:'Could not save. Please try again.',eNet:'Connection failed. Please check your internet and try again.',
-  recap:'<b>Activity:</b> Fire Evacuation Drill 2026<br><b>Date:</b> Friday, December 18, 2026<br><b>Time:</b> 4:30 PM – 6:00 PM<br><b>Location:</b> Kanlapaphruek Plaza (Plaza 4, in front of the warehouse)',
+  recap:'<b>Activity:</b> Fire Evacuation Drill 2026<br><b>Date:</b> Friday, December 18, 2026<br><b>Time:</b> 3:00 PM – 4:00 PM<br><b>Location:</b> Kanlapaphruek Plaza (Plaza 4, in front of the warehouse)',
   foot:'Prepared by <strong>Human Resource Development (HRD)</strong>, BPK9 International Hospital',title:'Fire Evacuation Drill Registration 2026 | BPK9 International Hospital'}
 };
 let LANG = 'th';
