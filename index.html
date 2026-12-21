@@ -88,6 +88,11 @@ footer strong{color:var(--teal-700)}
 .lang{display:inline-flex;border:1.5px solid var(--line);border-radius:100px;overflow:hidden;background:#fff}
 .lang button{border:none;background:none;padding:7px 13px;font:700 12.5px 'Sarabun',sans-serif;color:var(--teal-700);cursor:pointer}
 .lang button.on{background:var(--teal-500);color:#fff}
+.closed{display:none;text-align:center;padding:18px 8px}
+.closed.show{display:block}
+.closed .lock{font-size:44px;margin-bottom:6px}
+.closed h3{margin:0 0 6px;font-size:21px;font-weight:800;color:var(--red-700)}
+.closed p{margin:0;color:var(--ink-soft);font-size:14.5px}
 .note{font-size:12.5px;color:var(--ink-soft);margin-top:14px;text-align:center}
 </style>
 </head>
@@ -119,6 +124,12 @@ footer strong{color:var(--teal-700)}
   <div class="panel">
     <div class="panel-header"><h2 data-i18n="pTitle">ยืนยันการเข้าร่วม</h2><span class="ph-sub" data-i18n="pSub">กรอกรหัสพนักงาน ระบบจะแสดงข้อมูลให้อัตโนมัติ</span></div>
     <div class="panel-body">
+
+      <div class="closed" id="closedBox">
+        <div class="lock">🔒</div>
+        <h3 data-i18n="closedTitle">ปิดรับลงทะเบียนแล้ว</h3>
+        <p id="closedMsg"></p>
+      </div>
 
       <div id="formArea">
         <label class="form-label" for="empId" data-i18n="lblId">รหัสพนักงาน (ตัวเลขหรือตัวอักษรภาษาอังกฤษ)</label>
@@ -171,6 +182,7 @@ const I18N = {
   pTitle:'ยืนยันการเข้าร่วม',pSub:'กรอกรหัสพนักงาน ระบบจะแสดงข้อมูลให้อัตโนมัติ',lblId:'รหัสพนักงาน (ตัวเลขหรือตัวอักษรภาษาอังกฤษ)',
   ph:'เช่น 96907199 หรือ P991852',fName:'ชื่อ - สกุล',fPos:'ตำแหน่ง',fDept:'แผนก / หน่วยงาน',btn:'ยืนยันเข้าร่วมซ้อมอพยพหนีไฟ ปี 2569',
   saving:'กำลังบันทึก...',sucTitle:'ลงทะเบียนสำเร็จ',again:'ลงทะเบียนให้พนักงานท่านอื่น',note:'ลงทะเบียนได้ 1 ครั้งต่อ 1 รหัสพนักงาน',dash:'📊 ดู Dashboard',
+  closedTitle:'ปิดรับลงทะเบียนแล้ว',closedDef:'ขณะนี้ปิดรับลงทะเบียนแล้ว หากมีข้อสงสัยกรุณาติดต่อแผนกพัฒนาบุคลากร (HRD)',
   hintType:'พิมพ์รหัสพนักงานของคุณ',hintOk:'✓ พบข้อมูลพนักงาน',hintNo:'ไม่พบรหัสพนักงานนี้ กรุณาตรวจสอบอีกครั้ง',
   eDup:'รหัสพนักงานนี้ลงทะเบียนเข้าร่วมแล้ว ไม่ต้องลงทะเบียนซ้ำ',eApi:'ยังไม่ได้ตั้งค่า API_URL ในไฟล์ index.html',eSave:'ไม่สามารถบันทึกได้ กรุณาลองใหม่',eNet:'เชื่อมต่อไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่',
   recap:'<b>กิจกรรม:</b> ซ้อมอพยพหนีไฟ ปี 2569<br><b>วันที่:</b> วันศุกร์ที่ 18 ธันวาคม 2569<br><b>เวลา:</b> 15.00 – 16.00 น.<br><b>สถานที่:</b> ลานกัลปพฤกษ์ (ลาน 4 บริเวณหน้าโกดัง)',
@@ -180,6 +192,7 @@ const I18N = {
   pTitle:'Confirm Attendance',pSub:'Enter your employee ID — your details will appear automatically',lblId:'Employee ID (numbers or English letters)',
   ph:'e.g. 96907199 or P991852',fName:'Full name',fPos:'Position',fDept:'Department / Unit',btn:'Confirm attendance — Fire Evacuation Drill 2026',
   saving:'Saving...',sucTitle:'Registration successful',again:'Register another employee',note:'One registration per employee ID',dash:'📊 View Dashboard',
+  closedTitle:'Registration is closed',closedDef:'Registration is now closed. For questions, please contact Human Resource Development (HRD).',
   hintType:'Type your employee ID',hintOk:'✓ Employee found',hintNo:'Employee ID not found. Please check and try again.',
   eDup:'This employee ID is already registered. No need to register again.',eApi:'API_URL has not been set in index.html',eSave:'Could not save. Please try again.',eNet:'Connection failed. Please check your internet and try again.',
   recap:'<b>Activity:</b> Fire Evacuation Drill 2026<br><b>Date:</b> Friday, December 18, 2026<br><b>Time:</b> 3:00 PM – 4:00 PM<br><b>Location:</b> Kanlapaphruek Plaza (Plaza 4, in front of the warehouse)',
@@ -200,8 +213,27 @@ function applyLang(){
   $('lnkDash').href = 'dashboard.html' + (LANG === 'en' ? '?lang=en' : '');
   if (current){ const [ti, f, l] = current.info; /* names stay as in HR database */ }
   if (successName) $('sucWho').textContent = successName;
+  if (isClosed) renderClosed();
 }
-let successName = '';
+let successName = '', isClosed = false, closedText = '';
+function showClosed(msg){
+  isClosed = true; closedText = msg || '';
+  $('formArea').style.display = 'none'; $('successBox').classList.remove('show'); $('closedBox').classList.add('show');
+  renderClosed();
+}
+function renderClosed(){
+  // ข้อความที่แอดมินตั้งเองในชีทจะแสดงตามที่พิมพ์; ถ้าเป็นข้อความเริ่มต้นหรือว่าง ใช้ข้อความตามภาษา
+  const custom = closedText && closedText !== 'ขณะนี้ปิดรับลงทะเบียนแล้ว';
+  $('closedMsg').textContent = custom ? closedText : t('closedDef');
+}
+async function checkStatus(){
+  if (API_URL.indexOf('PASTE_') === 0) return;
+  try {
+    const r = await fetch(API_URL + '?action=status&_=' + Date.now(), {cache:'no-store'});
+    const d = await r.json();
+    if (d && d.ok && d.open === false) showClosed(d.message);
+  } catch(e){ console.warn('status check failed', e); }
+}
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
   LANG = b.dataset.lang; try { localStorage.setItem('lang', LANG); } catch(e){}
   applyLang();
@@ -259,6 +291,8 @@ async function submit(){
       successName = `${title}${first} ${last} · ${dept}`; $('sucWho').textContent = successName;
       $('formArea').style.display = 'none';
       $('successBox').classList.add('show');
+    } else if (data.error === 'closed'){
+      showClosed(data.message);
     } else if (data.error === 'duplicate'){
       showMsg(t('eDup'), 'warn');
       btn.disabled = false;
@@ -277,7 +311,7 @@ $('btnAgain').addEventListener('click', () => {
   $('successBox').classList.remove('show'); $('formArea').style.display = '';
   successName = ''; $('empId').value = ''; lookup(); $('empId').focus();
 });
-lookup(); applyLang();
+lookup(); applyLang(); checkStatus();
 </script>
 </body>
 </html>
